@@ -46,13 +46,13 @@ public class ProdutoController {
         }
     }
 
-    @PutMapping
+    @PutMapping ("/{id}")
     public ResponseEntity<ProdutoEntity> atualizarProduto(@RequestBody ProdutoEntity produto, @PathVariable Long id){
         if (produtoService.buscarPorid(id) == null){
             return ResponseEntity.notFound().build();
         }else{
-            atualizarProduto(produto, id);
-            return ResponseEntity.ok().build();
+
+            return ResponseEntity.ok(produtoService.atualizarProduto(id, produto));
     }
 
     }
@@ -61,7 +61,7 @@ public class ProdutoController {
         if (produtoService.buscarPorid(id) == null){
             return ResponseEntity.notFound().build();
         }else{
-            deletarProduto(id);
+            produtoService.deletarPorId(id);
             return ResponseEntity.ok().build();
         }
     }
